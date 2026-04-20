@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character Counter — Count Characters, Words & More</title>
+  <meta name="description" content="Free online character counter. Instantly count characters, words, sentences and paragraphs. Perfect for Twitter, Instagram, SMS, essays and more." />
+
+  <!-- =============================================
+       GOOGLE ADSENSE — paste your script tag here
+       ============================================= -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f3;
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+
+    a { color: #1a56db; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Layout ── */
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .site-header .logo {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .site-header nav a {
+      font-size: 14px;
+      color: #555;
+      margin-left: 1.25rem;
+    }
+
+    .page-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .page-sub {
+      font-size: 15px;
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Ad placeholder ── */
+    .ad-slot {
+      background: #f0f0ee;
+      border: 1px dashed #ccc;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 1.5rem;
+    }
+
+    .ad-slot-leaderboard { height: 90px; }
+    .ad-slot-rect { height: 250px; }
+
+    /* ── Textarea ── */
+    .card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      resize: vertical;
+      outline: none;
+      color: #1a1a1a;
+      background: #fff;
+      line-height: 1.6;
+      transition: border-color 0.15s;
+    }
+
+    textarea:focus { border-color: #93b4f8; }
+
+    textarea::placeholder { color: #bbb; }
+
+    .textarea-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .btn-clear {
+      font-size: 13px;
+      color: #888;
+      background: none;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-clear:hover { background: #f5f5f3; color: #555; }
+
+    /* ── Stats grid ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 600;
+      color: #1a56db;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    /* ── Limits table ── */
+    .limits-card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .limits-card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .limits-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .limits-table th {
+      text-align: left;
+      font-weight: 500;
+      font-size: 12px;
+      color: #888;
+      padding: 6px 8px;
+      border-bottom: 1px solid #eee;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .limits-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #f0f0f0;
+      color: #333;
+    }
+
+    .limits-table tr:last-child td { border-bottom: none; }
+
+    .limit-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .limit-bar-bg {
+      flex: 1;
+      height: 6px;
+      background: #eee;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .limit-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: #1a56db;
+      transition: width 0.3s ease;
+    }
+
+    .limit-bar-fill.warn { background: #f59e0b; }
+    .limit-bar-fill.over { background: #ef4444; }
+
+    .limit-count {
+      font-size: 12px;
+      min-width: 50px;
+      text-align: right;
+      color: #888;
+    }
+
+    /* ── Info section ── */
+    .info-section {
+      margin-bottom: 2rem;
+    }
+
+    .info-section h2 {
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .info-section p {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.75;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #fff;
+      border-top: 1px solid #e5e5e5;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    footer a { color: #888; margin: 0 0.5rem; }
+
+    /* ── Responsive ── */
+    @media (max-width: 520px) {
+      .page-title { font-size: 22px; }
+      .stat-value { font-size: 22px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <span class="logo">CharCount</span>
+    <nav>
+      <a href="#">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div class="page-wrap">
+
+    <h1 class="page-title">Character counter</h1>
+    <p class="page-sub">Paste or type your text below — counts update instantly</p>
+
+    <!-- Top ad slot (leaderboard 728x90) -->
+    <div class="ad-slot ad-slot-leaderboard">
+      <!-- AdSense ad unit here -->
+      Advertisement
+    </div>
+
+    <!-- Textarea -->
+    <div class="card">
+      <textarea id="text-input" placeholder="Start typing or paste your text here..."></textarea>
+      <div class="textarea-actions">
+        <button class="btn-clear" onclick="clearText()">Clear</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-chars">0</div>
+        <div class="stat-label">Characters</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-chars-no-space">0</div>
+        <div class="stat-label">Characters (no spaces)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-words">0</div>
+        <div class="stat-label">Words</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-sentences">0</div>
+        <div class="stat-label">Sentences</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-paragraphs">0</div>
+        <div class="stat-label">Paragraphs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-lines">0</div>
+        <div class="stat-label">Lines</div>
+      </div>
+    </div>
+
+    <!-- Platform limits -->
+    <div class="limits-card">
+      <h2>Platform character limits</h2>
+      <table class="limits-table">
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Limit</th>
+            <th style="min-width:160px;">Usage</th>
+          </tr>
+        </thead>
+        <tbody id="limits-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Mid-page ad slot (rectangle 300x250) -->
+    <div class="ad-slot ad-slot-rect">
+      <!-- AdSense ad unit here -->
+      Advertisement
+    </div>
+
+    <!-- SEO content -->
+    <div class="info-section">
+      <h2>What is a character counter?</h2>
+      <p>A character counter is a tool that counts the total number of characters in a piece of text, including letters, numbers, punctuation, and spaces. It is commonly used by writers, marketers, and social media managers to ensure their content fits within platform-specific limits.</p>
+
+      <h2>Why character counts matter</h2>
+      <p>Many platforms impose strict character limits on content. Twitter (now X) limits posts to 280 characters, SMS messages are capped at 160 characters, and meta descriptions for SEO should ideally stay under 160 characters. Exceeding these limits can cause your content to be cut off or rejected.</p>
+      <p>For students and academics, essays and assignments often have word or character limits that must be met exactly. A character counter makes it easy to stay within those boundaries.</p>
+
+      <h2>How to count characters in text</h2>
+      <p>Simply paste or type your text into the box above. The counter updates in real time, showing your total character count (with and without spaces), word count, sentence count, paragraph count, and line count all at once.</p>
+
+      <h2>Character limits by platform</h2>
+      <p>Different social media and messaging platforms have different limits. Twitter allows 280 characters per post. Instagram captions allow up to 2,200 characters, though only the first 125 are shown before the "more" cutoff. A standard SMS text message supports 160 characters, and longer messages are split into multiple parts. LinkedIn posts support up to 3,000 characters.</p>
+
+      <h2>Character count vs word count</h2>
+      <p>Character count measures every single character in your text including spaces and punctuation. Word count measures the number of individual words separated by spaces. Both are useful depending on the context — platforms like Twitter use character count, while academic assignments often use word count.</p>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="contact.html">Contact</a>
+    </p>
+    <p style="margin-top: 8px;">© 2026 CharCount. Free online character counting tool.</p>
+  </footer>
+
+  <script>
+    const LIMITS = [
+      { name: 'Twitter / X',         limit: 280 },
+      { name: 'SMS (single message)', limit: 160 },
+      { name: 'Instagram caption',    limit: 2200 },
+      { name: 'LinkedIn post',        limit: 3000 },
+      { name: 'Facebook post',        limit: 63206 },
+      { name: 'YouTube title',        limit: 100 },
+      { name: 'Meta description',     limit: 160 },
+      { name: 'TikTok caption',       limit: 2200 },
+    ];
+
+    function fmt(n) {
+      return n.toLocaleString();
+    }
+
+    function countStats(text) {
+      const chars        = text.length;
+      const charsNoSpace = text.replace(/\s/g, '').length;
+      const words        = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+      const sentences    = text.trim() === '' ? 0 : (text.match(/[^.!?]*[.!?]+/g) || []).length;
+      const paragraphs   = text.trim() === '' ? 0 : text.trim().split(/\n\s*\n+/).filter(p => p.trim()).length;
+      const lines        = text === '' ? 0 : text.split('\n').length;
+      return { chars, charsNoSpace, words, sentences, paragraphs, lines };
+    }
+
+    function renderLimits(charCount) {
+      const tbody = document.getElementById('limits-body');
+      tbody.innerHTML = LIMITS.map(({ name, limit }) => {
+        const pct     = Math.min((charCount / limit) * 100, 100);
+        const over    = charCount > limit;
+        const warn    = pct >= 80 && !over;
+        const cls     = over ? 'over' : warn ? 'warn' : '';
+        const display = over
+          ? `<span style="color:#ef4444;font-weight:500;">${fmt(charCount)} / ${fmt(limit)} (over by ${fmt(charCount - limit)})</span>`
+          : `${fmt(charCount)} / ${fmt(limit)}`;
+        return `
+          <tr>
+            <td>${name}</td>
+            <td>${fmt(limit)}</td>
+            <td>
+              <div class="limit-bar-wrap">
+                <div class="limit-bar-bg">
+                  <div class="limit-bar-fill ${cls}" style="width:${pct}%"></div>
+                </div>
+                <span class="limit-count">${display}</span>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function update() {
+      const text = document.getElementById('text-input').value;
+      const s    = countStats(text);
+
+      document.getElementById('stat-chars').textContent         = fmt(s.chars);
+      document.getElementById('stat-chars-no-space').textContent = fmt(s.charsNoSpace);
+      document.getElementById('stat-words').textContent         = fmt(s.words);
+      document.getElementById('stat-sentences').textContent     = fmt(s.sentences);
+      document.getElementById('stat-paragraphs').textContent    = fmt(s.paragraphs);
+      document.getElementById('stat-lines').textContent         = fmt(s.lines);
+
+      renderLimits(s.chars);
+    }
+
+    function clearText() {
+      document.getElementById('text-input').value = '';
+      update();
+    }
+
+    document.getElementById('text-input').addEventListener('input', update);
+
+    renderLimits(0);
+  </script>
+
+</body>
+</html>
